@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3 uid="uid://u8v9w0x1y2z3a"]
+
+[ext_resource type="Script" path="res://scripts/ui/RoundView.gd" id="1_0"]
+[ext_resource type="PackedScene" uid="uid://h9i0j1k2l3m4n" path="res://scenes/ui/SpeechTurn.tscn" id="2_0"]
+[ext_resource type="PackedScene" uid="uid://o5p6q7r8s9t0u" path="res://scenes/ui/VotePanel.tscn" id="3_0"]
+[ext_resource type="PackedScene" uid="uid://v1w2x3y4z5a6b" path="res://scenes/ui/NightActionsForm.tscn" id="4_0"]
+
+[node name="RoundView" type="ScrollContainer" groups=["ui_view"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 4.0
+offset_bottom = 6.0
+script = ExtResource("1_0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Header" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBoxContainer/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Round 1 - Day"
+
+[node name="Phase" type="Label" parent="VBoxContainer/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Discussion Phase - Players are speaking"
+
+[node name="SpeechesSection" type="VBoxContainer" parent="VBoxContainer"]
+visible = true
+layout_mode = 2
+
+[node name="SectionTitle" type="Label" parent="VBoxContainer/SpeechesSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Discussion Phase"
+
+[node name="SpeechesList" type="VBoxContainer" parent="VBoxContainer/SpeechesSection"]
+layout_mode = 2
+
+[node name="VotePanel" parent="VBoxContainer" instance=ExtResource("3_0")]
+visible = false
+
+[node name="NightActionsForm" parent="VBoxContainer" instance=ExtResource("4_0")]
+visible = false
+
+[node name="ManualEndButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "End Game Manually"
+

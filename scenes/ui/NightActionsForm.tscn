@@ -1,0 +1,76 @@
+[gd_scene load_steps=2 format=3 uid="uid://v1w2x3y4z5a6b"]
+
+[ext_resource type="Script" path="res://scripts/ui/NightActionsForm.gd" id="1_0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="NightActionsForm" type="Panel" groups=["ui_form"]]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+script = ExtResource("1_0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Night Actions (Round 1 Night)"
+
+[node name="Description" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+text = "Special roles perform their actions during the night."
+
+[node name="WerewolfAction" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/WerewolfAction"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Werewolves (choose victim):"
+
+[node name="WerewolfSelect" type="OptionButton" parent="VBoxContainer/WerewolfAction"]
+layout_mode = 2
+
+[node name="SeerAction" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/SeerAction"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Seer inspects:"
+
+[node name="SeerSelect" type="OptionButton" parent="VBoxContainer/SeerAction"]
+layout_mode = 2
+
+[node name="GuardAction" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="VBoxContainer/GuardAction"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Guard protects:"
+
+[node name="GuardSelect" type="OptionButton" parent="VBoxContainer/GuardAction"]
+layout_mode = 2
+
+[node name="ConfirmButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Confirm Night Actions"
+

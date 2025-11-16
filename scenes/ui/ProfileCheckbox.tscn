@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://e3f4g5h6i7j8k"]
+
+[ext_resource type="Script" path="res://scripts/ui/ProfileCheckbox.gd" id="1_0"]
+
+[node name="ProfileCheckbox" type="HBoxContainer" groups=["ui_item"]]
+layout_mode = 2
+script = ExtResource("1_0")
+
+[node name="CheckBox" type="CheckBox" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "H1 - Alice"
+
+[node name="TypeLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Human"
+

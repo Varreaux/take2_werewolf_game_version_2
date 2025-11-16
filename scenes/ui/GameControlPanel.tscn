@@ -1,0 +1,78 @@
+[gd_scene load_steps=6 format=3 uid="uid://chrif5sijmxj6"]
+
+[ext_resource type="Script" uid="uid://cc6741wam6gnm" path="res://scripts/ui/GameControlPanel.gd" id="1_0"]
+[ext_resource type="PackedScene" uid="uid://chhhxx0e3k6xj" path="res://scenes/ui/NewGameForm.tscn" id="2_0"]
+[ext_resource type="PackedScene" uid="uid://role_assignment_view" path="res://scenes/ui/RoleAssignmentView.tscn" id="3_0"]
+[ext_resource type="PackedScene" uid="uid://bwuwyqdr52nbg" path="res://scenes/ui/RoundView.tscn" id="4_0"]
+[ext_resource type="PackedScene" uid="uid://b4c5d6e7f8hah" path="res://scenes/ui/GameEnd.tscn" id="5_0"]
+
+[node name="GameControlPanel" type="Panel" groups=["ui_panel"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0")
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameSetup" type="VBoxContainer" parent="Content"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -120.0
+offset_right = 250.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGameButton" type="Button" parent="Content/GameSetup"]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "New Game"
+
+[node name="NewGameForm" parent="Content" instance=ExtResource("2_0")]
+visible = false
+
+[node name="RoleAssignmentView" parent="Content" instance=ExtResource("3_0")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RoundView" parent="Content" instance=ExtResource("4_0")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameEnd" parent="Content" instance=ExtResource("5_0")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 8.0
+offset_right = 100.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Game Control"

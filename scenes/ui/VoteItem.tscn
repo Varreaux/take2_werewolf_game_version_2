@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7d8e9f0g1h2i"]
+
+[ext_resource type="Script" path="res://scripts/ui/VoteItem.gd" id="1_0"]
+
+[node name="VoteItem" type="HBoxContainer" groups=["ui_item"]]
+layout_mode = 2
+script = ExtResource("1_0")
+
+[node name="VoterLabel" type="Label" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes/font_size = 14
+text = "H1 votes:"
+
+[node name="TargetSelect" type="OptionButton" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+

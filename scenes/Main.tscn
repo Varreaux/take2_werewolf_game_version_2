@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqj8k3m4n5o6p"]
+
+[ext_resource type="Script" uid="uid://bmtss3ldd0u55" path="res://scripts/Main.gd" id="1_0"]
+[ext_resource type="PackedScene" uid="uid://chrif5sijmxj6" path="res://scenes/ui/GameControlPanel.tscn" id="3_0"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0")
+
+[node name="GameControlPanel" parent="." instance=ExtResource("3_0")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

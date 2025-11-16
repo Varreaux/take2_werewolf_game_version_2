@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3 uid="uid://bm5ngw56mfe7u"]
+
+[ext_resource type="Script" uid="uid://djfmq6rkbucpr" path="res://scripts/ui/ProfilesPanel.gd" id="1_0"]
+[ext_resource type="PackedScene" uid="uid://bfqge3rqiuwh5" path="res://scenes/ui/AddProfileForm.tscn" id="2_0"]
+[ext_resource type="PackedScene" uid="uid://k4lfu44ldd5t" path="res://scenes/ui/ProfileDetail.tscn" id="3_0"]
+
+[node name="ProfilesPanel" type="Panel" groups=["ui_panel"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Player Profiles"
+
+[node name="AddButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "+ Add Profile"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+custom_minimum_size = Vector2(0, 100)
+
+[node name="ProfileList" type="VBoxContainer" parent="VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AddProfileForm" parent="VBoxContainer" instance=ExtResource("2_0")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+custom_minimum_size = Vector2(0, 300)
+
+[node name="ProfileDetail" parent="VBoxContainer" instance=ExtResource("3_0")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+custom_minimum_size = Vector2(0, 400)

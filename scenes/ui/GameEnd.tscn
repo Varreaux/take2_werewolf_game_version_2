@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3 uid="uid://b4c5d6e7f8g9h"]
+
+[ext_resource type="Script" path="res://scripts/ui/GameEnd.gd" id="1_0"]
+
+[node name="GameEnd" type="ScrollContainer" groups=["ui_view"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 4.0
+offset_bottom = 6.0
+script = ExtResource("1_0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Game Over - Villagers Win!"
+
+[node name="RoleReveal" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="RevealTitle" type="Label" parent="VBoxContainer/RoleReveal"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Role Reveal"
+
+[node name="RoleList" type="GridContainer" parent="VBoxContainer/RoleReveal"]
+layout_mode = 2
+columns = 3
+
+[node name="SaveButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 50)
+text = "Save Game Log"
+

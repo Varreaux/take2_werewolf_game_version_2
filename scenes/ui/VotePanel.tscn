@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3 uid="uid://o5p6q7r8s9t0u"]
+
+[ext_resource type="Script" path="res://scripts/ui/VotePanel.gd" id="1_0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.95, 1, 0.95, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.55, 0.24, 1)
+
+[node name="VotePanel" type="Panel" groups=["ui_panel"]]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+script = ExtResource("1_0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.22, 0.55, 0.24, 1)
+text = "Voting Phase"
+
+[node name="Description" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Each player votes to eliminate someone. Select a target for each player."
+
+[node name="ErrorLabel" type="Label" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.16, 0.16, 1)
+text = "Error message"
+
+[node name="AutoFillButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Auto-fill AI Votes"
+
+[node name="VotesList" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SubmitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Submit Votes"
+
